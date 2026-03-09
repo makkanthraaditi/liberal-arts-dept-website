@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block title %}About | Liberal Arts Department{% endblock %}
+{% block content %}
+<section class="hero about-hero" id="about">
+    <div class="container hero-grid">
+        <div>
+            <p class="kicker">Department of Liberal Arts</p>
+            <h1>Interdisciplinary Learning for Public Futures</h1>
+            <p class="hero-sub">At CHRIST University, Liberal Arts combines rigorous academic foundations with real-world inquiry, creative expression, and socially grounded leadership.</p>
+            <div class="hero-actions">
+                <a href="{{ url_for('admissions_page') }}" class="btn btn-primary">Start Admissions</a>
+                <a href="{{ url_for('academics_page') }}" class="btn btn-outline">Explore Academics</a>
+            </div>
+        </div>
+        <div class="hero-card yale-panel">
+            <h3>Why Liberal Arts at CHRIST</h3>
+            <ul>
+                <li>Interdisciplinary curriculum across humanities and social sciences</li>
+                <li>Research-led pedagogy with guided faculty mentorship</li>
+                <li>Practice-oriented learning through projects and outreach</li>
+                <li>Career pathways across policy, research, media, and management</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section alt" id="highlights">
+    <div class="container">
+        <h2>Why Students Choose Us</h2>
+        <div class="card-grid">
+            <article class="card"><h3>Interdisciplinary Core</h3><p>Bridge political thought, cultural studies, media, economics, and psychology in one coherent learning path.</p></article>
+            <article class="card"><h3>Research Orientation</h3><p>Build analytical depth through inquiry-based assignments, methods training, and faculty-guided projects.</p></article>
+            <article class="card"><h3>Mentorship Model</h3><p>Learn in close academic communities with continuous support from department faculty and peer networks.</p></article>
+            <article class="card"><h3>Outcome Focus</h3><p>Develop communication, evidence-based reasoning, and leadership skills for diverse professional futures.</p></article>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="glance">
+    <div class="container split">
+        <div>
+            <h2>At a Glance</h2>
+            <p>Our department blends humanities, social sciences, research methods, and communication practice to prepare students for diverse careers and graduate pathways.</p>
+            <div class="stats-grid">
+                <div><strong>50+</strong><span>Students</span></div>
+                <div><strong>22</strong><span>Faculty Mentors</span></div>
+                <div><strong>95%</strong><span>Internship Rate</span></div>
+                <div><strong>40+</strong><span>Partner Organizations</span></div>
+            </div>
+        </div>
+        <div class="quote-box">
+            <p>"Liberal Arts equips students with judgment, imagination, and civic responsibility in a rapidly changing world."</p>
+        </div>
+    </div>
+</section>
+
+<section class="section alt" id="journey">
+    <div class="container">
+        <h2>Program Journey</h2>
+        <div class="card-grid offerings-grid">
+            <article class="card">
+                <h3>Year 1: Foundation</h3>
+                <ul>
+                    <li>Reading India</li>
+                    <li>Foundations of Political Thought</li>
+                    <li>Intermediate Mathematics</li>
+                    <li>Intermediate Python Programming</li>
+                </ul>
+            </article>
+            <article class="card">
+                <h3>Year 2: Specialization</h3>
+                <ul>
+                    <li>Discipline selection and pathway planning</li>
+                    <li>Postcolonial and social theory exposure</li>
+                    <li>Sustainability and social entrepreneurship work</li>
+                    <li>Field and community engagement</li>
+                </ul>
+            </article>
+            <article class="card">
+                <h3>Year 3: Application</h3>
+                <ul>
+                    <li>Advanced research tools and writing</li>
+                    <li>Leadership and collaborative training</li>
+                    <li>Application-based learning projects</li>
+                    <li>Capstone and career readiness portfolio</li>
+                </ul>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="beyond">
+    <div class="container split">
+        <div>
+            <h2>Learning Beyond the Classroom</h2>
+            <ul class="list-highlight">
+                <li>NAVARASA: annual first-year creative production</li>
+                <li>LIBERATI: department student body association</li>
+                <li>IKIC: interdisciplinary conference engagement</li>
+                <li>Community outreach and SDG-linked initiatives</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Career Outcomes</h3>
+            <ul class="list-highlight">
+                <li>Policy and governance research roles</li>
+                <li>Media and communication pathways</li>
+                <li>Social impact and development sector opportunities</li>
+                <li>Graduate study in interdisciplinary programs</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section alt" id="faculty">
+    <div class="container">
+        <h2>Leadership & Faculty</h2>
+        <div class="card-grid">
+            {% for faculty in data.faculty %}
+            <article class="card faculty-card">
+                <h3>{{ faculty.name }}</h3>
+                <p><strong>{{ faculty.designation }}</strong></p>
+                <p>{{ faculty.specialization }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section" id="achievements">
+    <div class="container">
+        <h2>Department Achievements</h2>
+        <ul class="list-highlight">
+            {% for item in data.achievements %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<section class="section" id="about-cta">
+    <div class="container card cta-row">
+        <h3>Begin Your Liberal Arts Journey</h3>
+        <div class="hero-actions">
+            <a href="{{ url_for('admissions_page') }}" class="btn btn-primary">Start Admissions</a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline" style="color:#00356b; border-color:#00356b; background:#fff;">Student Login</a>
+            <a href="{{ url_for('contact_page') }}" class="btn btn-primary">Contact Department</a>
+        </div>
+    </div>
+</section>
+
+<section class="section alt" id="faq">
+    <div class="container">
+        <h2>FAQ</h2>
+        <div class="faq-wrap">
+            {% for item in data.faq %}
+            <details>
+                <summary>{{ item.q }}</summary>
+                <p>{{ item.a }}</p>
+            </details>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

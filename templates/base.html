@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Liberal Arts Department{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="topbar" id="top">
+        <div class="utility-bar">
+            <div class="container utility-links">
+                <a href="{{ url_for('collections_page') }}#events">Calendars</a>
+                <a href="{{ url_for('news_page') }}">News</a>
+                <a href="{{ url_for('home') }}#disciplines">Disciplines</a>
+                <a href="{{ url_for('about_page') }}#faculty">Faculty</a>
+            </div>
+        </div>
+        <div class="container nav-wrap">
+            <a class="logo" href="{{ url_for('home') }}">Liberal Arts</a>
+            <div class="header-controls">
+                <button class="search-btn" id="searchBtn" aria-label="Search">Search</button>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">Menu</button>
+            </div>
+        </div>
+        <div class="container">
+            <nav class="main-nav" id="mainNav">
+                <a href="{{ url_for('about_page') }}">About</a>
+                <a href="{{ url_for('academics_page') }}">Academics</a>
+                <a href="{{ url_for('admissions_page') }}">Admissions</a>
+                <a href="{{ url_for('research_page') }}">Research</a>
+                <a href="{{ url_for('collections_page') }}">Collections</a>
+                <a href="{{ url_for('contact_page') }}">Contact</a>
+                <a href="{{ url_for('login') }}">Student Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container flash-wrap">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <h4>Department of Liberal Arts</h4>
+                <p>Interdisciplinary education for critical thinking, creativity, and civic leadership.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <a href="{{ url_for('academics_page') }}#courses">Courses</a>
+                <a href="{{ url_for('collections_page') }}#events">Events</a>
+                <a href="{{ url_for('about_page') }}#faq">FAQ</a>
+            </div>
+            <div>
+                <h4>Student Access</h4>
+                <a href="{{ url_for('login') }}">Secure Student Portal</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Collections | Liberal Arts Department{% endblock %}
+{% block content %}
+<section class="section alt" id="gallery">
+    <div class="container">
+        <h2>Department Gallery</h2>
+        <div class="card-grid gallery-grid">
+            {% for photo in data.photos %}
+            <article class="card image-card">
+                <img src="{{ photo.url }}" alt="{{ photo.title }}">
+                <div class="card-body">
+                    <h3>{{ photo.title }}</h3>
+                    <p>{{ photo.caption }}</p>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section" id="events">
+    <div class="container">
+        <h2>Events Calendar</h2>
+        <div class="card-grid">
+            {% for event in data.events %}
+            <article class="card">
+                <p class="date-chip">{{ event.date }}</p>
+                <h3>{{ event.title }}</h3>
+                <p>{{ event.venue }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

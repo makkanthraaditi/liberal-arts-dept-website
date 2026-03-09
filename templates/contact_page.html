@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Contact | Liberal Arts Department{% endblock %}
+{% block content %}
+<section class="section alt" id="support">
+    <div class="container split">
+        <div>
+            <h2>Scholarships</h2>
+            <ul class="list-highlight">
+                {% for item in data.scholarships %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div>
+            <h2>Downloadable Resources</h2>
+            <ul class="list-highlight">
+                {% for resource in data.resources %}
+                <li>{{ resource.name }} ({{ resource.type }})</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="contact">
+    <div class="container split">
+        <div>
+            <h2>Contact the Department</h2>
+            <p>Email: liberalarts@university.edu</p>
+            <p>Phone: +91 44 4000 1234</p>
+            <p>Office Hours: Mon-Fri, 9:00 AM - 5:00 PM</p>
+        </div>
+        <form method="post" action="{{ url_for('contact') }}" class="contact-form">
+            <label>Name</label>
+            <input name="name" required>
+            <label>Email</label>
+            <input type="email" name="email" required>
+            <label>Message</label>
+            <textarea name="message" rows="4" required></textarea>
+            <button class="btn btn-primary" type="submit">Send Message</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

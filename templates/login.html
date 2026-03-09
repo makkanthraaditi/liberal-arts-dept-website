@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Student Login{% endblock %}
+{% block content %}
+<section class="section auth-section">
+    <div class="container auth-card">
+        <h1>Student Login</h1>
+        <p>This page is restricted to Liberal Arts students.</p>
+        <form method="post" class="auth-form">
+            <label>Username</label>
+            <input name="username" required>
+            <label>Password</label>
+            <input type="password" name="password" required>
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+        <p class="hint">Demo credentials: <strong>student1 / liberal2026</strong></p>
+    </div>
+</section>
+{% endblock %}

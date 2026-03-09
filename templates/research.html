@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Research | Liberal Arts Department{% endblock %}
+{% block content %}
+<section class="section" id="research">
+    <div class="container split">
+        <div>
+            <h2>Research Projects</h2>
+            <ul class="list-highlight">
+                {% for item in data.research_projects %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div>
+            <h2>LIBERATI - Department Student Body Association</h2>
+            <ul class="list-highlight">
+                {% for item in data.clubs %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}

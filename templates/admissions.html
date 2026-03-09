@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Admissions | Liberal Arts Department{% endblock %}
+{% block content %}
+<section class="section auth-section">
+    <div class="container">
+        <article class="card auth-card centered-form-card">
+            <h2>Admissions Enquiry</h2>
+            <p>Submit your basic details to generate an admission reference code.</p>
+
+            <form method="post" action="{{ url_for('admissions_page') }}" class="auth-form">
+                <label for="name">Full Name</label>
+                <input id="name" name="name" required>
+
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email" required>
+
+                <label for="phone">Phone Number</label>
+                <input id="phone" name="phone" pattern="^(\+91[\-\s]?)?[6-9]\d{9}$" title="Enter a valid 10-digit Indian mobile number (optional +91)." required>
+
+                <label for="city">City</label>
+                <input id="city" name="city" required>
+
+                <label for="program">Program</label>
+                <input id="program" name="program" value="B.A. Liberal Arts" readonly>
+
+                <button class="btn btn-primary" type="submit">Generate Admission Code</button>
+            </form>
+        </article>
+
+        {% if admission_code %}
+        <article class="card centered-form-card" style="margin-top: 1rem;">
+            <h3>Admission Reference Code</h3>
+            <p><strong>{{ admission_code }}</strong></p>
+            <p>Hello {{ applicant_name }}, use this code at the official Christ University admissions address/portal to begin your admission process for Liberal Arts.</p>
+            <p class="hint">Keep this code safe. You may be asked to provide it during application verification.</p>
+        </article>
+        {% endif %}
+    </div>
+</section>
+
+<section class="section alt" id="disciplines">
+    <div class="container">
+        <h2>Disciplines Offered</h2>
+        <div class="card-grid">
+            <article class="card"><h3>Political Science</h3></article>
+            <article class="card"><h3>Historical and Heritage Studies</h3></article>
+            <article class="card"><h3>English and Cultural Studies</h3></article>
+            <article class="card"><h3>Media Studies</h3></article>
+            <article class="card"><h3>Economics</h3></article>
+            <article class="card"><h3>Business and Management</h3></article>
+            <article class="card"><h3>Psychology</h3></article>
+        </div>
+    </div>
+</section>
+{% endblock %}

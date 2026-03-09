@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}News | Liberal Arts Department{% endblock %}
+{% block content %}
+<section class="section" id="news">
+    <div class="container">
+        <h2>Department News & Announcements</h2>
+        <ul class="list-highlight">
+            {% for item in data.announcements %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endblock %}

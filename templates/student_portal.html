@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Student Portal{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="portal-head">
+            <h1>Welcome, {{ student.name }}</h1>
+            <a class="btn btn-outline" href="{{ url_for('logout') }}">Logout</a>
+        </div>
+        <p class="portal-meta">Roll No: {{ student.roll_no }} | Program: {{ student.program }}</p>
+
+        <div class="card-grid">
+            <article class="card">
+                <h3>My Academic Snapshot</h3>
+                <ul>
+                    <li>Current Attendance: 91%</li>
+                    <li>Credits Completed: 88</li>
+                    <li>Current CGPA: 8.7</li>
+                </ul>
+            </article>
+            <article class="card">
+                <h3>My Upcoming Deadlines</h3>
+                <ul>
+                    <li>15 Mar: Policy Essay Draft</li>
+                    <li>20 Mar: Research Methods Quiz</li>
+                    <li>26 Mar: Internship Reflection Submission</li>
+                </ul>
+            </article>
+            <article class="card">
+                <h3>Student Services</h3>
+                <ul>
+                    <li>Mentor Appointment</li>
+                    <li>Library Remote Access</li>
+                    <li>Internship Cell Support</li>
+                </ul>
+            </article>
+        </div>
+
+        <section class="section" id="timetable" style="padding:1.5rem 0 0;">
+            <h2>My Timetable</h2>
+            <div class="timetable-controls">
+                <label for="semesterSelect">Semester</label>
+                <select id="semesterSelect">
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                    <option value="5">Semester 5</option>
+                    <option value="6">Semester 6</option>
+                </select>
+
+                <label for="daySelect">Day</label>
+                <select id="daySelect">
+                    <option>Monday</option>
+                    <option>Tuesday</option>
+                    <option>Wednesday</option>
+                    <option>Thursday</option>
+                    <option>Friday</option>
+                </select>
+
+                <button class="btn btn-primary" id="loadTimetable">Load</button>
+            </div>
+            <div class="card timetable-result" id="timetableResult">Choose semester and day to view schedule.</div>
+        </section>
+
+        <div class="table-wrap" style="margin-top:1.5rem;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Available Electives</th>
+                        <th>Semester</th>
+                        <th>Credits</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for course in data.courses if course.category != 'Core' %}
+                    <tr>
+                        <td>{{ course.name }}</td>
+                        <td>{{ course.semester }}</td>
+                        <td>{{ course.credits }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

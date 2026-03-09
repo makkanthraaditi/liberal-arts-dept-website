@@ -1,0 +1,315 @@
+{% extends "base.html" %}
+{% block title %}Liberal Arts Department | Home{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div>
+            <p class="kicker">Department of Liberal Arts</p>
+            <h1>Think Across Boundaries.</h1>
+            <p class="hero-sub">The Department of Liberal Arts fosters critical thinking, interdisciplinary learning, and socially engaged scholarship.</p>
+            <div class="hero-actions">
+                <a href="{{ url_for('academics_page') }}#courses" class="btn btn-primary">Explore Courses</a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline">Student Login</a>
+            </div>
+        </div>
+        <div class="hero-card yale-panel">
+            <h3>Quick Access</h3>
+            <div class="quick-grid">
+                <a href="{{ url_for('academics_page') }}#courses">Course Catalog</a>
+                <a href="#placements">Placements</a>
+                <a href="{{ url_for('about_page') }}#faculty">Faculty Directory</a>
+                <a href="{{ url_for('research_page') }}#research">LIBERATI</a>
+            </div>
+            <h4>Announcements</h4>
+            <ul class="hero-announcements">
+                {% for item in data.announcements[:3] %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <div class="container split">
+        <div>
+            <h2>About the Department</h2>
+            <p>Our department blends humanities, social sciences, research methods, and communication practice to prepare students for diverse careers and graduate pathways.</p>
+            <div class="stats-grid">
+                <div><strong>450+</strong><span>Students</span></div>
+                <div><strong>22</strong><span>Faculty Mentors</span></div>
+                <div><strong>95%</strong><span>Internship Rate</span></div>
+                <div><strong>40+</strong><span>Partner Organizations</span></div>
+            </div>
+        </div>
+        <div class="quote-box">
+            <p>"Liberal Arts equips students with judgment, imagination, and civic responsibility in a rapidly changing world."</p>
+        </div>
+    </div>
+</section>
+
+<section class="section alt" id="gallery">
+    <div class="container">
+        <h2>Department Gallery</h2>
+        <div class="card-grid gallery-grid">
+            {% for photo in data.photos %}
+            <article class="card image-card">
+                <img src="{{ photo.url }}" alt="{{ photo.title }}">
+                <div class="card-body">
+                    <h3>{{ photo.title }}</h3>
+                    <p>{{ photo.caption }}</p>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section" id="courses">
+    <div class="container">
+        <div class="section-head">
+            <h2>Course List</h2>
+            <input id="courseSearch" type="text" placeholder="Search by code or title">
+        </div>
+        <div class="table-wrap">
+            <table id="courseTable">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Course</th>
+                        <th>Credits</th>
+                        <th>Semester</th>
+                        <th>Category</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for course in data.courses %}
+                    <tr>
+                        <td>{{ course.code }}</td>
+                        <td>{{ course.name }}</td>
+                        <td>{{ course.credits }}</td>
+                        <td>{{ course.semester }}</td>
+                        <td>{{ course.category }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="section alt" id="offerings">
+    <div class="container">
+        <h2>Program Focus by Year</h2>
+        <div class="card-grid offerings-grid">
+            <article class="card">
+                <h3>First Year</h3>
+                <ul>
+                    <li>Reading India</li>
+                    <li>Foundations of Political Thought</li>
+                    <li>Intermediate Mathematics</li>
+                    <li>Intermediate Python Programming</li>
+                    <li>Immersive Project</li>
+                    <li>NAVARASA</li>
+                </ul>
+            </article>
+            <article class="card">
+                <h3>Second Year</h3>
+                <ul>
+                    <li>Selection of Specialization</li>
+                    <li>Postcolonial Studies</li>
+                    <li>Sustainability Projects</li>
+                    <li>Social Entrepreneurship</li>
+                    <li>Interdisciplinary Electives</li>
+                    <li>Field Engagement</li>
+                </ul>
+            </article>
+            <article class="card">
+                <h3>Third Year</h3>
+                <ul>
+                    <li>Application Based Learning</li>
+                    <li>Research Tools Training</li>
+                    <li>Leadership Training</li>
+                    <li>Capstone Project</li>
+                    <li>Internship Integration</li>
+                    <li>Career Readiness Portfolio</li>
+                </ul>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="disciplines">
+    <div class="container">
+        <h2>Disciplines Offered</h2>
+        <div class="card-grid">
+            <article class="card"><h3>Political Science</h3></article>
+            <article class="card"><h3>Historical and Heritage Studies</h3></article>
+            <article class="card"><h3>English and Cultural Studies</h3></article>
+            <article class="card"><h3>Media Studies</h3></article>
+            <article class="card"><h3>Economics</h3></article>
+            <article class="card"><h3>Business and Management</h3></article>
+            <article class="card"><h3>Psychology</h3></article>
+        </div>
+    </div>
+</section>
+
+<section class="section alt" id="faculty">
+    <div class="container">
+        <h2>Faculty List</h2>
+        <div class="card-grid">
+            {% for faculty in data.faculty %}
+            <article class="card faculty-card">
+                <h3>{{ faculty.name }}</h3>
+                <p><strong>{{ faculty.designation }}</strong></p>
+                <p>{{ faculty.specialization }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section" id="placements">
+    <div class="container">
+        <h2>Placement Records</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Year</th>
+                        <th>Organization</th>
+                        <th>Role</th>
+                        <th>Package</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in data.placements %}
+                    <tr>
+                        <td>{{ item.year }}</td>
+                        <td>{{ item.company }}</td>
+                        <td>{{ item.role }}</td>
+                        <td>{{ item.package }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="section alt" id="achievements">
+    <div class="container">
+        <h2>Department Achievements</h2>
+        <ul class="list-highlight">
+            {% for item in data.achievements %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<section class="section alt" id="events">
+    <div class="container">
+        <h2>Events Calendar</h2>
+        <div class="card-grid">
+            {% for event in data.events %}
+            <article class="card">
+                <p class="date-chip">{{ event.date }}</p>
+                <h3>{{ event.title }}</h3>
+                <p>{{ event.venue }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section" id="research">
+    <div class="container split">
+        <div>
+            <h2>Research Projects</h2>
+            <ul class="list-highlight">
+                {% for item in data.research_projects %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div>
+            <h2>LIBERATI - Department Student Body Association</h2>
+            <ul class="list-highlight">
+                {% for item in data.clubs %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section alt" id="support">
+    <div class="container split">
+        <div>
+            <h2>Scholarships</h2>
+            <ul class="list-highlight">
+                {% for item in data.scholarships %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div>
+            <h2>Downloadable Resources</h2>
+            <ul class="list-highlight">
+                {% for resource in data.resources %}
+                <li>{{ resource.name }} ({{ resource.type }})</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="testimonials">
+    <div class="container">
+        <h2>Alumni Testimonials</h2>
+        <div class="card-grid">
+            {% for item in data.testimonials %}
+            <article class="card">
+                <p>{{ item.text }}</p>
+                <p><strong>{{ item.name }}</strong></p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section alt" id="faq">
+    <div class="container">
+        <h2>FAQ</h2>
+        <div class="faq-wrap">
+            {% for item in data.faq %}
+            <details>
+                <summary>{{ item.q }}</summary>
+                <p>{{ item.a }}</p>
+            </details>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section" id="contact">
+    <div class="container split">
+        <div>
+            <h2>Contact the Department</h2>
+            <p>Email: liberalarts@university.edu</p>
+            <p>Phone: +91 44 4000 1234</p>
+            <p>Office Hours: Mon-Fri, 9:00 AM - 5:00 PM</p>
+        </div>
+        <form method="post" action="{{ url_for('contact') }}" class="contact-form">
+            <label>Name</label>
+            <input name="name" required>
+            <label>Email</label>
+            <input type="email" name="email" required>
+            <label>Message</label>
+            <textarea name="message" rows="4" required></textarea>
+            <button class="btn btn-primary" type="submit">Send Message</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

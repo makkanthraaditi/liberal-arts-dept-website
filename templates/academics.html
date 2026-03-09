@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Academics | Liberal Arts Department{% endblock %}
+{% block content %}
+<section class="section" id="courses">
+    <div class="container">
+        <div class="section-head">
+            <h2>Course List</h2>
+            <input id="courseSearch" type="text" placeholder="Search by code or title">
+        </div>
+        <div class="table-wrap">
+            <table id="courseTable">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Course</th>
+                        <th>Credits</th>
+                        <th>Semester</th>
+                        <th>Category</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for course in data.courses %}
+                    <tr>
+                        <td>{{ course.code }}</td>
+                        <td>{{ course.name }}</td>
+                        <td>{{ course.credits }}</td>
+                        <td>{{ course.semester }}</td>
+                        <td>{{ course.category }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="section alt" id="offerings">
+    <div class="container">
+        <h2>Program Focus by Year</h2>
+        <div class="card-grid offerings-grid">
+            <article class="card">
+                <h3>First Year</h3>
+                <ul>
+                    <li>Reading India</li>
+                    <li>Foundations of Political Thought</li>
+                    <li>Intermediate Mathematics</li>
+                    <li>Intermediate Python Programming</li>
+                    <li>Immersive Project</li>
+                    <li>NAVARASA</li>
+                </ul>
+            </article>
+            <article class="card">
+                <h3>Second Year</h3>
+                <ul>
+                    <li>Selection of Specialization</li>
+                    <li>Postcolonial Studies</li>
+                    <li>Sustainability Projects</li>
+                    <li>Social Entrepreneurship</li>
+                    <li>Interdisciplinary Electives</li>
+                    <li>Field Engagement</li>
+                </ul>
+            </article>
+            <article class="card">
+                <h3>Third Year</h3>
+                <ul>
+                    <li>Application Based Learning</li>
+                    <li>Research Tools Training</li>
+                    <li>Leadership Training</li>
+                    <li>Capstone Project</li>
+                    <li>Internship Integration</li>
+                    <li>Career Readiness Portfolio</li>
+                </ul>
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}
